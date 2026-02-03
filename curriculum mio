@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Joab Sebastián Escudero</title>
+    <style>
+        /*el reset y las variables*/
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --primary-color: #2E4A3B; /* Verde Oscuro Sommmbrio */
+            --text-color: #333333;
+            --text-light: #666666;
+            --sidebar-text: #ffffff;
+            --sidebar-text-muted: #d1e0d9;
+            --bg-color: #ffffff;
+            --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --cert-image-width: 140px; 
+        }
+
+        body {
+            background-color: #525659;
+            font-family: var(--font-main);
+            font-size: 14px;
+            line-height: 1.5;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+
+        
+        .page {
+            background-color: var(--bg-color);
+            width: 210mm;
+            min-height: 297mm;
+            display: flex;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        
+        .sidebar {
+            width: 32%;
+            background-color: var(--primary-color);
+            color: var(--sidebar-text);
+            padding: 40px 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            align-items: center; 
+        }
+
+        .profile-container {
+            width: 150px;
+            height: 150px;
+            margin-bottom: 10px;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+            flex-shrink: 0; 
+        }
+
+        .profile-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top; 
+        }
+
+        .sidebar-section {
+            width: 100%; 
+        }
+
+        .sidebar-section h3 {
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            color: var(--sidebar-text);
+        }
+
+        .contact-info div {
+            margin-bottom: 12px;
+            font-size: 13px;
+        }
+
+        .contact-info strong {
+            display: block;
+            color: var(--sidebar-text-muted);
+            font-size: 11px;
+            margin-bottom: 2px;
+        }
+
+        .skill-group {
+            margin-bottom: 20px;
+        }
+        
+        .skill-group h4 {
+            font-size: 14px;
+            color: var(--sidebar-text-muted);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            margin-bottom: 6px;
+            font-size: 13px;
+            padding-left: 10px;
+            border-left: 2px solid rgba(255,255,255,0.3);
+        }
+
+        
+        .main-content {
+            width: 68%;
+            padding: 50px 40px;
+            color: var(--text-color);
+        }
+
+        header {
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+
+        .subtitle {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .main-section {
+            margin-bottom: 35px;
+        }
+
+        .main-section h2 {
+            font-size: 16px;
+            text-transform: uppercase;
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .main-section h2::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background-color: #e0e0e0;
+            margin-left: 15px;
+        }
+
+        p.profile-text {
+            text-align: justify;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .item-block {
+            margin-bottom: 25px;
+            break-inside: avoid;
+        }
+
+        /* Estilos específicos para cursos */
+        .course-with-cert {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px dotted #eee;
+        }
+        
+        .course-with-cert:last-child {
+             border-bottom: none;
+        }
+
+        .course-details {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        /* Estilo del botón para ver PDF */
+        .cert-link {
+            display: inline-block;
+            margin-top: 5px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--primary-color);
+            text-decoration: none;
+            border: 1px solid var(--primary-color);
+            padding: 4px 10px;
+            border-radius: 4px;
+            width: fit-content;
+            transition: all 0.2s ease;
+        }
+
+        .cert-link:hover {
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+        }
+
+        .course-cert-img {
+            flex-basis: var(--cert-image-width);
+            max-width: var(--cert-image-width);
+            flex-shrink: 0;
+        }
+
+        .course-cert-img img {
+            width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+            border-radius: 4px;
+            display: block;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 2px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .item-title {
+            font-weight: 700;
+            font-size: 15px;
+            color: #222;
+        }
+
+        .item-date {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--primary-color);
+            background: #f0f4f2;
+            padding: 2px 8px;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
+        .item-subtitle {
+            font-style: italic;
+            color: var(--text-light);
+            font-size: 13px;
+            display: block;
+        }
+
+        .item-desc {
+            font-size: 13px;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        @media print {
+            body { background: none; padding: 0; }
+            .page { margin: 0; width: 210mm; height: auto; box-shadow: none; border: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            img { max-width: 100% !important; }
+            .item-block, .course-with-cert, h2 { break-inside: avoid; page-break-inside: avoid; }
+            .cert-link { border: 1px solid #ccc; color: #333; } /* Estilo simple para impresión */
+            @page { margin: 0mm; size: A4; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page">
+        <aside class="sidebar">
+            <div class="profile-container">
+                <img src="curriculum.png" alt="Foto de Perfil Joab Sebastián Escudero">
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Contacto</h3>
+                <div class="contact-info">
+                    <div>
+                        <strong>Ubicación</strong>
+                        San Luis, Argentina
+                    </div>
+                    <div>
+                        <strong>Teléfono</strong>
+                        2664 222131
+                    </div>
+                    <div>
+                        <strong>Email</strong>
+                        escuderojoabsebastian@gmail.com
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Habilidades</h3>
+                <div class="skill-group">
+                    <h4>Informáticas</h4>
+                    <ul class="skill-list">
+                        <li>Microsoft Office (Word, Excel)</li>
+                        <li>Windows, Linux</li>
+                        <li>HTML, CSS, JavaScript (Learning)</li>
+                        <li>Git, E-commerce (Learning)</li>
+                    </ul>
+                </div>
+
+                <div class="skill-group">
+                    <h4>Aptitudes Personales</h4>
+                    <ul class="skill-list">
+                        <li>Responsabilidad y compromiso</li>
+                        <li>Proactividad</li>
+                        <li>Aprendizaje rápido</li>
+                        <li>Trabajo en equipo</li>
+                        <li>Resolución de problemas</li>
+                        <li>Atención al detalle</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Idiomas</h3>
+                <ul class="skill-list">
+                    <li>Español (Nativo)</li>
+                    <li>Inglés (Intermedio)</li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1>Joab Sebastián<br>Escudero</h1>
+                <div class="subtitle">Estudiante de Desarrollo de Software y E-commerce</div>
+            </header>
+
+            <section class="main-section" id="profile">
+                <h2>Perfil Profesional</h2>
+                <p class="profile-text">
+                    Joven proactivo y responsable, con secundario completo y estudiante de Desarrollo de Software y E-commerce. Poseo gran capacidad para la resolución de problemas, aprendizaje rápido y adaptación a entornos tecnológicos. Mi formación se complementa con cursos en comercio electrónico, marketing digital y análisis de datos, demostrando un fuerte interés por las tecnologías digitales y el negocio online. Busco una oportunidad para aportar compromiso, energía y enfoque metódico en un entorno laboral dinámico.
+                </p>
+            </section>
+
+            <section class="main-section" id="education">
+                <h2>Formación Académica</h2>
+                
+                <div class="item-block">
+                    <div class="item-header">
+                        <span class="item-title">Desarrollo de Software</span>
+                        <span class="item-date">2025 – Presente</span>
+                    </div>
+                    <span class="item-subtitle">Universidad de La Punta (ULP)</span>
+                    <div class="item-desc">En curso</div>
+                </div>
+
+                <div class="item-block">
+                    <div class="item-header">
+                        <span class="item-title">Curso de E-commerce</span>
+                        <span class="item-date">2025 – Presente</span>
+                    </div>
+                    <span class="item-subtitle">Universidad Siglo 21</span>
+                    <div class="item-desc">En curso</div>
+                </div>
+
+                <div class="item-block">
+                    <div class="item-header">
+                        <span class="item-title">Bachiller en Ciencias Naturales</span>
+                        <span class="item-date">2023</span>
+                    </div>
+                    <span class="item-subtitle">Escuela N.º 7 “Manuel Belgrano”, San Luis</span>
+                    <div class="item-desc">Finalizado</div>
+                </div>
+            </section>
+
+            <section class="main-section" id="courses">
+                <h2>Cursos y Formación Complementaria</h2>
+                
+                <div class="item-block course-with-cert">
+                    <div class="course-details">
+                        <div class="item-header">
+                            <span class="item-title">Plataformas Tecnológicas</span>
+                            <span class="item-date">Dic 2025</span>
+                        </div>
+                        <span class="item-subtitle">Universidad Siglo 21 – Modalidad Online</span>
+                        <a href="cert-plataformas.pdf" target="_blank" class="cert-link">📄 Ver Certificado Oficial</a>
+                    </div>
+                    <div class="course-cert-img">
+                         <img src="img-plataformas.png" alt="Certificado Plataformas Tecnológicas">
+                    </div>
+                </div>
+
+                <div class="item-block course-with-cert">
+                    <div class="course-details">
+                        <div class="item-header">
+                            <span class="item-title">Procesos para la Venta Online. Gestión de E-commerce</span>
+                            <span class="item-date">Nov 2025</span>
+                        </div>
+                        <span class="item-subtitle">Universidad Siglo 21 – Modalidad Online</span>
+                        <a href="cert-ventas.pdf" target="_blank" class="cert-link">📄 Ver Certificado Oficial</a>
+                    </div>
+                     <div class="course-cert-img">
+                        <img src="img-ventas.png" alt="Certificado Procesos de Venta Online">
+                    </div>
+                </div>
+
+                <div class="item-block course-with-cert">
+                    <div class="course-details">
+                        <div class="item-header">
+                            <span class="item-title">Datos, Estrategias y Medición del Negocio</span>
+                            <span class="item-date">Oct 2025</span>
+                        </div>
+                        <span class="item-subtitle">Universidad Siglo 21 – Modalidad Online</span>
+                        <a href="cert-datos.pdf" target="_blank" class="cert-link">📄 Ver Certificado Oficial</a>
+                    </div>
+                     <div class="course-cert-img">
+                        <img src="img-datos.png" alt="Certificado Datos y Estrategias">
+                    </div>
+                </div>
+
+                <div class="item-block course-with-cert">
+                    <div class="course-details">
+                        <div class="item-header">
+                            <span class="item-title">Marketing y Comunicación Digital aplicada al E-commerce</span>
+                            <span class="item-date">Sep 2025</span>
+                        </div>
+                        <span class="item-subtitle">Universidad Siglo 21 – Modalidad Online</span>
+                        <a href="cert-marketing.pdf" target="_blank" class="cert-link">📄 Ver Certificado Oficial</a>
+                    </div>
+                     <div class="course-cert-img">
+                        <img src="img-marketing.png" alt="Certificado Marketing Digital">
+                    </div>
+                </div>
+            </section>
+
+            <section class="main-section" id="experience">
+                <h2>Experiencia Laboral</h2>
+                
+                <div class="item-block">
+                    <div class="item-header">
+                        <span class="item-title">Cuidado y acompañamiento de personas enfermas</span>
+                    </div>
+                    <span class="item-subtitle">Empresa Familiar</span>
+                    <p class="item-desc">
+                        Tareas de asistencia y acompañamiento tanto en domicilios particulares como en instituciones.
+                    </p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+</body>
+</html>
